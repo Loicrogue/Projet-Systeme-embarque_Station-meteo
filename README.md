@@ -13,7 +13,7 @@ ChangerConfig(fonction name, value)
 
 ## Return
 
-nom de la fonction ou erreur
+nom de la variable ou "ERREUR" de type STRING
 
 ## Example Code
 
