@@ -1,7 +1,7 @@
 # StationMeteo
 Projet bloc système embarqué A2 2023
 
-### ChangerConfig()
+# ChangerConfig()
 
 ## Description
 
@@ -17,6 +17,7 @@ nom de la fonction ou erreur
 
 ## Example Code
 
+le code suivant affiche la valeur contenue premierement dans la variable LOG_INTERVALL, il appelle ensuite la fonction ChangerConfig() et il réafiche la valeur de la variable.
 ``` 
 void setup(){
     Serial.begin(9600);
