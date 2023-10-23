@@ -12,7 +12,7 @@ Change la valeur d'une variable globale définie
 ChangerConfig(variable name, value)
 
 ## Paramètres
-variable name : nom de la varible que vous voulez modifiez | Type (STRING)  
+variable name : nom de la variable que vous voulez modifiez | Type (STRING)  
 value : valeur à attribuer a la variable | Type (int)
 
 ## Return
