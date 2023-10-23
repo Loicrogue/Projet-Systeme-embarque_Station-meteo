@@ -23,7 +23,7 @@ nom de la variable ou "ERREUR" de type STRING
 
 ## Example Code
 
-le code suivant affiche la valeur contenue premierement dans la variable LOG_INTERVALL, il appelle ensuite la fonction ChangerConfig() et il réafiche la valeur de la variable.
+Le code suivant affiche la valeur contenue premierement dans la variable LOG_INTERVALL, il appelle ensuite la fonction ChangerConfig() et il réafiche la valeur de la variable.
 grace au parametre reset le programme rétablie la valeur par défault de temp_air a 1
 ``` 
 void setup(){
@@ -42,4 +42,4 @@ void loop(){
 
 ## Warning
 
-la valeur ne doit pas depassé le domaine de définition de la variable choisie sinon la fonction renverra la out of range
+La valeur ne doit pas depassé le domaine de définition de la variable choisie sinon la fonction renverra out of range
