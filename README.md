@@ -9,7 +9,7 @@ Change la valeur d'une variable globale définie
 
 ## Syntax
 
-ChangerConfig(variable name, value)
+ChangerConfig("variable name", value)
 
 ## Paramètres
 variable name : nom de la variable que vous voulez modifiez | Type (STRING)  
