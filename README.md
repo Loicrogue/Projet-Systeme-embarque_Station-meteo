@@ -5,14 +5,14 @@ Projet bloc système embarqué A2 2023
 
 ## Description
 
-change la valeur d'une variable globale définie
+Change la valeur d'une variable globale définie
 
 ## Syntax
 
 ChangerConfig(variable name, value)
 
-## Parametres
-variable name : nom de la varible que vous voulez modifiez | Type (STRING)
+## Paramètres
+variable name : nom de la varible que vous voulez modifiez | Type (STRING)  
 value : valeur à attribuer a la variable | Type (int)
 
 ## Return
