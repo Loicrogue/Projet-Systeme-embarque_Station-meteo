@@ -10,7 +10,7 @@ Permet de faire clignoter la LED RGB à 1Hz entre deux couleurs.
 ### Syntaxe
 ```timerLed(couleur1, couleur2)```
 ### Paramètres
-```couleur1```: la première couleur de la LED. Est une liste d' ```int``` de la forme [G,R,B] (Vert, Rouge, Bleu).
+```couleur1```: la première couleur de la LED. Est une liste d' ```int``` de la forme [G,R,B] (Vert, Rouge, Bleu).  
 ```couleur2```: la deuxième couleur de la LED. Est une liste d' ```int``` de la forme [G,R,B] (Vert, Rouge, Bleu).
 ### Renvois
 Ne renvoi rien.
