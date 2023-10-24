@@ -18,7 +18,7 @@ Le mode actif est accessible via l'entier global ```modeActif```.
 
 La fonction changeMode() n'a pas de paramètres.
 
-### Retours
+### Renvois
 
 La fonction changeMode() ne retourne rien (type ```void```)
 
