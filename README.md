@@ -14,7 +14,7 @@ Si les 2 boutons sont préssés ou que l'un d'eux est relaché avant 5 secondes,
 
 ### Parmamètre  
 
-Aucune paramètre.  
+Aucun paramètre.  
 
 ### Renvoi  
 
