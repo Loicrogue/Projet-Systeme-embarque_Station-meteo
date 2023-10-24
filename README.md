@@ -24,6 +24,8 @@ Aucun renvoi.
 
 Le programme suivant allume une LED en fonction du bouton pressé. En rouge si c'est le bouton rouge. En vert si c'est le bouton vert.  
 ```C++
+#include "interrupt.hpp"
+
 #define REDBUTTON 2
 #define GREENBUTTON 3
 
