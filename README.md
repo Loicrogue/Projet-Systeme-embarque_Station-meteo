@@ -38,7 +38,22 @@ Nouveau type `capteur` contitué de :
 -   `bool actif`: met le capteur en fonctionnement selon la configuration  
 -   `byte port`: le numéro du port sur lequel le capteur est connecté  
 
-Un tableau qui stock l'ensemble des capteurs `capteur* tabCapteur[10]`  
+Un tableau qui stock l'ensemble des capteurs `capteur* tabCapteur[10]` dans l'ordre suivant :  
+I2C  
+-   `0`: BMP280 (Pression et Température): Stocke la pression en `float`  
+-   `1`: Horloge RTC: stocke le temps en `Datetime` (RTClib)  
+Série  
+-   `2`: GPS: Stocke les coordonnées en `float[2]` avec la latitude\[0] et la longitude\[0]  
+-   `3`: DHT11 (Humidité et Température): Stocke l'humidité en `float`  
+Analogue  
+-   `4`: Photo-Résistance: Stocke la luminosité (lux) en `float`  
+Sortie Auxiliaire
+-   `5`: Température: Stocke la moyenne de température de BMP280 et DHT11 en `float`
+Autre Capteurs sans connection défini  
+-   Particule fine
+-   Courant marin
+-   Température de l'eau
+-   Pression de l'eau
 
 Un ensemble de variables de configuration en `int` :  
 -   `LOG_INTERVALL=10`: le temps entre 2 mesures, en minutes  
