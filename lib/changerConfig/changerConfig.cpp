@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "changerConfig.hpp"
 
 int LOG_INTERVALL;
 int TIMEOUT;
@@ -14,7 +15,7 @@ int PRESSURE_MAX;
 int FILE_MAX_SIZE;
 int VERSION;
 
-String ChangerConfig(String name, int val){
+String changerConfig(String name, int val){
 
 
 if (name==F("LOG_INTERVALL")){

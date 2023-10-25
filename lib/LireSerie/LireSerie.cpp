@@ -1,5 +1,6 @@
 #include <Arduino.h>
-#include <ChangerConfig.hpp>
+#include "changerConfig.hpp"
+#include "lireSerie.hpp"
 
 
 
@@ -14,7 +15,7 @@ bool isNumber(const String &str) {
   }
   return true;
 }
-void LireSerie() {
+void lireSerie() {
   extern String value1;
   extern int intValue2;
   
@@ -36,7 +37,7 @@ void LireSerie() {
 
   
   if (inputString == "RESET") {
-    ChangerConfig("RESET", 0);
+    changerConfig("RESET", 0);
     Serial.println(F("Les valeurs sont remises par defaut"));
     Serial.println(F("---------"));
     return;
@@ -74,7 +75,7 @@ char *inputStr = (char *)inputString.c_str();
     
   }
 
-  String func = ChangerConfig(value1, intValue2);
+  String func = changerConfig(value1, intValue2);
   if (func == "ERROR") {
     Serial.println(F("Erreur: variable inconnue"));
     Serial.println(F("---------"));

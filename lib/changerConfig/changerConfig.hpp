@@ -1,4 +1,3 @@
-#include <Arduino.h>
 
 extern int LOG_INTERVALL;
 extern int TIMEOUT;
