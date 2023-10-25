@@ -5,7 +5,7 @@ Projet bloc système embarqué A2 2023
 
 ## Description
 
-lit l'entré de l'utilisateur afin de separer la variable de la valeur.
+Lit l'entré de l'utilisateur afin de separer la variable de la valeur.
 
 ## Syntax
 
@@ -21,11 +21,11 @@ VARIABLE=val(int)
 VARIABLE : nom de la variable que vous voulez modifiez | Type (STRING)  
 val : valeur à attribuer a la variable | Type (int)    
 
-reset : pour la fonction RESET il n'y a pas besoin de preciser la valeur  
+RESET : pour la fonction RESET il n'y a pas besoin de preciser la valeur  
 
 ## Return
 
-nom de la variable ou "ERREUR" de type STRING
+Changement appliqué sur "VARIABLE" ou Erreur.
 
 ## Example Code
 
