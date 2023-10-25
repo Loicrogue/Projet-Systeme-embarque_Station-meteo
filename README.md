@@ -9,10 +9,10 @@ lit l'entré de l'utilisateur afin de separer la variable de la valeur.
 
 ## Syntax
 
-###fonction:  
+### fonction:  
 LireSerie()  
 
-###Moniteur Série  
+### Moniteur Série  
 VARIABLE=val(int)
 
 
