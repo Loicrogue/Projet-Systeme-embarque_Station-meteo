@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-// struct for capteur
+
 typedef struct capteur
 {
     void* tabDonnee[7];
