@@ -44,5 +44,5 @@ void loop() {
 
 ## Warning
 
-la syntax doit correctement être respecter.
-Sinon le programme affichera une erreur en fonction de notre erreru de syntax.
+La syntax doit correctement être respecter.
+Sinon le programme affichera une erreur en fonction de notre erreur de syntax.
