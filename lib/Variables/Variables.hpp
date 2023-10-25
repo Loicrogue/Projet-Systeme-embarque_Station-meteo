@@ -1,13 +1,24 @@
 #include <Arduino.h>
 
+// struct for capteur
 typedef struct capteur
 {
-    float* tab_donnee[7];
-    float moyenne_instantanee;
-    int Nb_erreur;
+    void* tabDonnee[7];
+    float moyenneInstantanee;
+    int nombrebErreurs;
     bool defectueux;
     bool actif;
     byte port;
-}capteur;
+} capteur;
 
-capteur *Tab_capteur[10];
+// use of pointers to make calloc
+capteur* tabCapteur[10];
+
+// All variables for configuration
+int LOG_INTERVALL, TIMEOUT,
+TEMP_AIR, MIN_TEMP_AIR, MAX_TEMP_AIR,
+HYGR,     HYGR_MINT,    HYGR_MAXT,
+PRESSURE, PRESSURE_MIN, PRESSURE_MAX,
+FILE_MAX_SIZE;
+
+byte modeActif;
