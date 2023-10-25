@@ -24,8 +24,11 @@ void lireSerie() {
   static long time = 0;
 
   if (Serial.available() == 0) {
-    if(millis() >= time + (long)1800000){
+    if(millis() >= time + (long)1800000){ // 1 800 000 = 30 minutes
+
       modeActif = 0;
+      initDone = 1;
+      Serial.println("Timeout config" + (String)modeActif);
     }
     return;
   }

@@ -5,9 +5,9 @@
 #define BOUTON_VERT 3
 
 int modeActif = 0; //0 = Std, 1 = Config, 2 = Eco, 3 = Maintenance
+int initDone = 0;
 
-void changeMode() { // Passe d'un mode à l'autre
-    static int initDone = 0;
+void changeMode() { // Passe d'un mode à l'autre 
     static int modePrecedent = 0;
 
     if(!initDone){ // Est-ce que le mode init est activé

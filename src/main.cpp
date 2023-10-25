@@ -9,13 +9,6 @@
 #define  LED_ROUGE  10
 #define  LED_BLEU  11
 
-/*
-    Problèmes :
-- Quand le mode config revient en mode normal, on ne peut plus changer de mode.
-- Le timerBouton n'est pas reset quand le bouton est relaché avant la fin des 5 secondes
-
-*/
-
 void setup(){
     pinMode(BOUTON_ROUGE, INPUT); // Initialise les différentes broches
 	pinMode(BOUTON_VERT, INPUT);
