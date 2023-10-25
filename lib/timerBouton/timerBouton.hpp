@@ -1,0 +1,2 @@
+void timerButton();
+void changeMode();
