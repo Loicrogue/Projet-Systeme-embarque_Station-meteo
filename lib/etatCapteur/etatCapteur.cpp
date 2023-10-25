@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <Wire.h>
-#include "variables.hpp"
 #include "etatCapteur.hpp"
 #include "timerLed.hpp"
 
@@ -13,7 +12,7 @@ void etatCapteur(capteur *Tab_capteur)
 
     byte error, address;
     int nDevices;
-    int Devices = 0;
+    //int Devices = 0;
     for(address = 8; address < 127; address++ ){
         Wire.beginTransmission(address);
         error = Wire.endTransmission();

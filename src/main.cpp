@@ -28,7 +28,7 @@ void setup(){
 }
 
 void loop(){
-	etatCapteur();
+	//etatCapteur(tabCapteur[0]);
     if(modeActif  ==  0 ){ // Standard
 		analogWrite(LED_ROUGE, 0);
 		analogWrite(LED_VERT, 255); // Vert
