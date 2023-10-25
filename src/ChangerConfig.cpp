@@ -17,112 +17,112 @@ int VERSION;
 String ChangerConfig(String name, int val){
 
 
-if (name=="LOG_INTERVALL"){
+if (name==F("LOG_INTERVALL")){
     LOG_INTERVALL=val;
-    return name;
+    return name+"="+(String)val;
 
 }
-else if (name=="TIMEOUT"){
+else if (name==F("TIMEOUT")){
     TIMEOUT=val;
-    return name;
+    return name+"="+(String)val;
 
 }
-else if (name=="TEMP_AIR"){
+else if (name==F("TEMP_AIR")){
     if ((val<0) || (val>1)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     TEMP_AIR=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="MIN_TEMP_AIR"){
+else if (name==F("MIN_TEMP_AIR")){
     if ((val<-40) || (val>85)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     MIN_TEMP_AIR=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="MAX_TEMP_AIR"){
+else if (name==F("MAX_TEMP_AIR")){
     if ((val<-40) || (val>85)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     MAX_TEMP_AIR=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="HYGR"){
+else if (name==F("HYGR")){
     if ((val<0) || (val>1)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     HYGR=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="HYGR_MINT"){
+else if (name==F("HYGR_MINT")){
     if ((val<-40) || (val>85)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     HYGR_MINT=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="HYGR_MAXT"){
+else if (name==F("HYGR_MAXT")){
     if ((val<-40) || (val>85)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     HYGR_MAXT=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="PRESSURE"){
+else if (name==F("PRESSURE")){
     if ((val<0) || (val>1)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     PRESSURE=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="PRESSURE_MIN"){
+else if (name==F("PRESSURE_MIN")){
     if ((val<300) || (val>1100)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     PRESSURE_MIN=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="PRESSURE_MAX"){
+else if (name==F("PRESSURE_MAX")){
     if ((val<300) || (val>1100)){
-        return "OUT OF RANGE";
+        return F("OUT OF RANGE");
     }
     else{
     PRESSURE_MAX=val;
-    return name;
+    return name+"="+(String)val;
     }
 
 }
-else if (name=="FILE_MAX_SIZE"){
+else if (name==F("FILE_MAX_SIZE")){
     FILE_MAX_SIZE=val;
-    return name;
+    return name+"="+(String)val;
 
 }
-else if (name=="RESET"){
+else if (name==F("RESET")){
     LOG_INTERVALL=10;
     TIMEOUT=30;
     TEMP_AIR=1;
