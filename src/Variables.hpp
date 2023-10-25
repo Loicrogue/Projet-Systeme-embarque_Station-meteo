@@ -2,7 +2,7 @@
 
 typedef struct capteur
 {
-    void* tab_donnee[7];
+    float* tab_donnee[7];
     float moyenne_instantanee;
     int Nb_erreur;
     bool defectueux;
