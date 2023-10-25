@@ -1,4 +1,6 @@
 
+  
+
 # StationMeteo
 
   
@@ -22,7 +24,14 @@ Permet de faire clignoter la LED RGB pour signaler une erreur.
 ### Paramètres
 
 ```codeErreur```: le code d'erreur que l'on veut afficher avec la LED RGB
-
+|Code d'erreur| Couleurs | Signification |
+|--|--|--|
+| 1 | Rouge et Bleu | Erreur d’accès à l’horloge RTC |
+| 2 | Rouge et Jaune | Erreur d’accès aux données du GPS |
+| 3 | Rouge et Vert | Erreur accès aux données d’un capteur |
+| 4 | Rouge et Vert (Vert plus long) | Données reçues d’un capteur incohérentes - vérification matérielle requise |
+| 5 | Rouge et Blanc | Carte SD pleine |
+| 6 | Rouge et Blanc (Blanc plus long) | Erreur d’accès ou d’écriture sur la carte SD |
 
 ### Renvois
 
