@@ -5,17 +5,23 @@ Projet bloc système embarqué A2 2023
 
 ## Description
 
-lit l'entré de l'utilisateur afin d'obtenir une 
+lit l'entré de l'utilisateur afin de separer la variable de la valeur.
 
 ## Syntax
 
-ChangerConfig("variable name", value)
+###fonction:  
+LireSerie()  
+
+###Moniteur Série  
+VARIABLE=val(int)
+
 
 ## Paramètres
-variable name : nom de la variable que vous voulez modifiez | Type (STRING)  
-value : valeur à attribuer a la variable | Type (int)    
 
-variable name = RESET : rétablie les valeurs par défault de chaque variable
+VARIABLE : nom de la variable que vous voulez modifiez | Type (STRING)  
+val : valeur à attribuer a la variable | Type (int)    
+
+reset : pour la fonction RESET il n'y a pas besoin de preciser la valeur  
 
 ## Return
 
@@ -23,23 +29,20 @@ nom de la variable ou "ERREUR" de type STRING
 
 ## Example Code
 
-Le code suivant affiche la valeur contenue premierement dans la variable LOG_INTERVALL, il appelle ensuite la fonction ChangerConfig() et il réafiche la valeur de la variable.
-grace au parametre reset le programme rétablie la valeur par défault de temp_air a 1
+Ici un simple appel de la fonction suffit, il faudra en revanche ecrire une commande dans le moniteur série pour déclenché le programme.Lorsque l'on tape une commande du type VARIABLE=val(int) le programme nous affiche "changemenent appliqué sur VARIABLE"
 ``` 
-void setup(){
-    Serial.begin(9600);
-    Serial.println(TEMP_AIR);
-    ChangerConfig("TEMP_AIR",5);
-    Serial.println(TEMP_AIR);
-    Serial.println(ChangerConfig("RESET",0));
-  	Serial.println(TEMP_AIR);
+void setup() {
+  Serial.begin(9600);
+
 }
 
-void loop(){
-    
-} 
+void loop() {
+  
+  LireSerie();
+}
 ```
 
 ## Warning
 
-La valeur ne doit pas depassé le domaine de définition de la variable choisie sinon la fonction renverra out of range
+la syntax doit correctement être respecter.
+Sinon le programme affichera une erreur en fonction de notre erreru de syntax.

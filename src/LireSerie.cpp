@@ -82,7 +82,7 @@ void LireSerie() {
     return;
   }
   Serial.println("Changement applique sur " + value1);
-  Serial.println("---------");
+  Serial.println(F("---------"));
   return;
 }
 
