@@ -2,6 +2,7 @@
 #include <Wire.h>
 #include "variables.hpp"
 #include "etatCapteur.hpp"
+#include "timerLed.hpp"
 
 
 void etatCapteur(capteur *Tab_capteur)
@@ -56,15 +57,11 @@ void etatCapteur(capteur *Tab_capteur)
             Tab_capteur[i].defectueux = 1;
             if (i == 0)
             {
-                //timerLed(1);
-            }
-            else if (i == 1)
-            {
-                //timerLed(2);
+                timerLed(1);
             }
             else
             {
-                //timerLed(3);
+                timerLed(2);
             }
         }
     }

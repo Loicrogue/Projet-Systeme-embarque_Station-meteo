@@ -2,6 +2,7 @@
 #include "changeMode.hpp"
 #include "timerBouton.hpp"
 #include "lireSerie.hpp"
+#include "etatCapteur.hpp"
 
 #define  BOUTON_ROUGE  2
 #define  BOUTON_VERT  3
@@ -27,6 +28,7 @@ void setup(){
 }
 
 void loop(){
+	etatCapteur();
     if(modeActif  ==  0 ){ // Standard
 		analogWrite(LED_ROUGE, 0);
 		analogWrite(LED_VERT, 255); // Vert
