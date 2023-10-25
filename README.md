@@ -6,6 +6,7 @@ Projet bloc système embarqué A2 2023
 ## Description
 
 Lit l'entré de l'utilisateur afin de separer la variable de la valeur.
+Si il y a une activité superieur a 30 min le programme basculera en mode standard.
 
 ## Syntax
 
