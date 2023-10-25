@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <Wire.h>
-#include <Variables.hpp>
+#include "Variables.hpp"
+#include "etatCapteur.hpp"
 
 
 void etatCapteur(capteur *Tab_capteur)
