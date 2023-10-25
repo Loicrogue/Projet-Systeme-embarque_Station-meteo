@@ -1,31 +1,46 @@
 
 # StationMeteo
 
+  
+
 Projet bloc système embarqué A2 2023
 
-##  timerLed()
+  
+
+## timerLed()
+
+  
 
 ### Description
-Permet de faire clignoter la LED RGB à 1Hz entre deux couleurs.
+
+Permet de faire clignoter la LED RGB pour signaler une erreur.
+
 ### Syntaxe
-```timerLed(couleur1, couleur2)```
+
+```timerLed(codeErreur)```
+
 ### Paramètres
-```couleur1```: la première couleur de la LED. Est une liste d' ```int``` de la forme [G,R,B] (Vert, Rouge, Bleu).
-```couleur2```: la deuxième couleur de la LED. Est une liste d' ```int``` de la forme [G,R,B] (Vert, Rouge, Bleu).
+
+```codeErreur```: le code d'erreur que l'on veut afficher avec la LED RGB
+
+
 ### Renvois
+
 Ne renvoi rien.
+
 ### Exemple de code
-Ce code permet de faire clignoter la LED en rouge et en bleu.
+
+Ce code permet d'afficher le code d'erreur 1 (clignotement rouge et bleu).
+
 ```c
 #include  <Arduino.h>
 #include  "timerLed.hpp"
 
-int  couleur1[3] = {0,255,0};
-int  couleur2[3] = {0,0,255};
-
 void  setup(){
-	timerLed(couleur1, couleur2);
+timerLed(1);
 }
 
-void  loop(){}
+void  loop(){
+
+}
 ```

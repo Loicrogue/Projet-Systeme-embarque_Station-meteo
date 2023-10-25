@@ -1,2 +1,2 @@
-void timerLed(int *couleur1, int *couleur2);
+void timerLed(int codeErreur);
 
