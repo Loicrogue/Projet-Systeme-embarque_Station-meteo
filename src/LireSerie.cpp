@@ -3,9 +3,6 @@
 
 
 
-
-
-
 bool isNumber(const String &str) {
   for (int i = 0; i < str.length(); i++) {
     char c = str.charAt(i);
@@ -20,19 +17,23 @@ bool isNumber(const String &str) {
 void LireSerie() {
   extern String value1;
   extern int intValue2;
+  
+  static long time = 0;
   if (Serial.available() == 0) {
+    if(millis() >= time + 1800000){
+    ///modeActif=0
+    }
     return;
   }
-
+  time = millis();
+    
   String inputString = Serial.readStringUntil('\n');
   Serial.println(inputString);
 
-  char delimiter = '=';
 
   
-  char *inputStr = (char *)inputString.c_str();
+  char delimiter = '=';
 
-  char *token = strtok(inputStr, &delimiter);
   
   if (inputString == "RESET") {
     ChangerConfig("RESET", 0);
@@ -46,7 +47,10 @@ void LireSerie() {
     Serial.println(F("---------"));
     return;
   }
+  
+char *inputStr = (char *)inputString.c_str();
 
+  char *token = strtok(inputStr, &delimiter);
   
   if (token != NULL) {
     value1 = String(token);
@@ -85,6 +89,3 @@ void LireSerie() {
   Serial.println(F("---------"));
   return;
 }
-
-    
-
