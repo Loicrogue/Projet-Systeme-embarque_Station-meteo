@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <Wire.h>
-#include "variables.hpp"
 #include "etatCapteur.hpp"
 
 
