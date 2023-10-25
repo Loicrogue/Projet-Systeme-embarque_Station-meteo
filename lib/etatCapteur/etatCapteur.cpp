@@ -23,5 +23,9 @@ void etatCapteur(capteur *Tab_capteur)
         {
             Tab_capteur[i].defectueux = 1;
         }
+        else
+        {
+            Tab_capteur[i].defectueux = 0;
+        }
     }
 }
