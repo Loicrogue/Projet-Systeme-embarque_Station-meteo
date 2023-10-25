@@ -49,7 +49,7 @@ Analogue
 -   `4`: Photo-Résistance: Stocke la luminosité (lux) en `float`  
 Sortie Auxiliaire
 -   `5`: Température: Stocke la moyenne de température de BMP280 et DHT11 en `float`
-Autre Capteurs sans connection défini  
+Autre Capteurs sans connection définie  
 -   Particule fine
 -   Courant marin
 -   Température de l'eau
