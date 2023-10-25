@@ -43,7 +43,7 @@ I2C
 -   `0`: BMP280 (Pression et Température): Stocke la pression en `float`  
 -   `1`: Horloge RTC: stocke le temps en `Datetime` (RTClib)  
 Série  
--   `2`: GPS: Stocke les coordonnées en `float[2]` avec la latitude\[0] et la longitude\[0]  
+-   `2`: GPS: Stocke les coordonnées en `float[2]` avec la latitude\[0] et la longitude\[1]  
 -   `3`: DHT11 (Humidité et Température): Stocke l'humidité en `float`  
 Analogue  
 -   `4`: Photo-Résistance: Stocke la luminosité (lux) en `float`  
