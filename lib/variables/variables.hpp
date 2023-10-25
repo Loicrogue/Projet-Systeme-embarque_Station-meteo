@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-// struct for capteur
+
 typedef struct capteur
 {
     void* tabDonnee[7];
@@ -20,5 +20,3 @@ TEMP_AIR, MIN_TEMP_AIR, MAX_TEMP_AIR,
 HYGR,     HYGR_MINT,    HYGR_MAXT,
 PRESSURE, PRESSURE_MIN, PRESSURE_MAX,
 FILE_MAX_SIZE;
-
-byte modeActif;
