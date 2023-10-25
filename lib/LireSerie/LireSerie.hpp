@@ -1,4 +1,4 @@
 #include <Arduino.h>
-String value1;
-int intValue2;
-void LireSerie();
+extern String value1;
+extern int intValue2;
+void lireSerie();

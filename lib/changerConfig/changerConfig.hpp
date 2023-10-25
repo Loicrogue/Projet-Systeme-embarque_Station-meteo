@@ -13,4 +13,4 @@ extern int PRESSURE_MAX;
 extern int FILE_MAX_SIZE;
 
 
-String ChangerConfig(String name, int val);
+String changerConfig(String name, int val);

@@ -1,11 +1,13 @@
 #include <Arduino.h>
 #include "changerConfig.hpp"
 #include "lireSerie.hpp"
+#include "changeMode.hpp"
 
 
 
 bool isNumber(const String &str) {
-  for (int i = 0; i < str.length(); i++) {
+  int strLength = str.length();
+  for (int i = 0; i < strLength; i++) {
     char c = str.charAt(i);
     if ((i == 0 && c == '-') || isdigit(c)) {
       continue;
@@ -16,13 +18,14 @@ bool isNumber(const String &str) {
   return true;
 }
 void lireSerie() {
-  extern String value1;
-  extern int intValue2;
+  String value1;
+  int intValue2;
   
   static long time = 0;
+
   if (Serial.available() == 0) {
-    if(millis() >= time + 1800000){
-    ///modeActif=0
+    if(millis() >= time + (long)1800000){
+      modeActif = 0;
     }
     return;
   }
