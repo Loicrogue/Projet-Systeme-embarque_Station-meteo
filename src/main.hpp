@@ -4,6 +4,8 @@
 
 void setup()
 {
+    Wire.begin();
+    Wire.setWireTimeout(30000000);
     Serial.begin(9600);
     for (int i = 0; i < 10; i++)
     {
