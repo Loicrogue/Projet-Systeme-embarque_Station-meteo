@@ -3,23 +3,24 @@
 #include <Variables.hpp>
 
 
-void etatCapteur(capteur *capteur)
+void etatCapteur(capteur *Tab_capteur)
 {
-    for (int i = 0; i < (unsigned)sizeof(Tab_capteur); i++) //test pour chaque capteur
+    int taille = sizeof(Tab_capteur);
+    for (int i = 0; i < taille; i++)
     {
         int test = 0;
-        for (int j = 0; j < 2; j++) //Après 2 mesures en timeout, le capteur est signalé en erreur.
+        for (int j = 0; j < 2; j++)
         {
-            Wire.beginTransmission(capteur->port); // Adresse du capteur I2C
+            Wire.beginTransmission(Tab_capteur[i].port); // Adresse du capteur I2C
             int result = Wire.endTransmission();
-            if (Wire.getWireTimeoutFlag()or result == 1)
+            if (Wire.getWireTimeoutFlag() || result != 0)
             {
                 test++;
             }
         }
         if (test == 2)
-            {
-                Tab_capteur[i]->defectueux = 1;
-            }
-    }    
+        {
+            Tab_capteur[i].defectueux = 1;
+        }
+    }
 }
