@@ -4,7 +4,6 @@
 #define REDBUTTON 2
 #define GREENBUTTON 3
 
-int boutonAppuye;
 int compteur = 0;
 
 void timerButton() {
@@ -12,6 +11,15 @@ void timerButton() {
     TCCR2A, TCCR2B, TCNT2, TIMSK2 = 0;
 
     // if one of both button is pressed, we activate clock
+    if ((digitalRead(REDBUTTON) + digitalRead(GREENBUTTON))%2) { // (a+b)%2 <=> XOR logic gate
+        TIMSK2 |= B00000001; // clock is limited to 256, so it'll loop 2440 times to make 5 sec
+    }
+    else{
+        compteur = 0;
+        TIMSK2 &= ~(1 << OCIE2A);
+    }
+
+    /*// if one of both button is pressed, we activate clock
     if (digitalRead(REDBUTTON)) {
         boutonAppuye = 0;
         TIMSK2 |= B00000001; // clock is limited to 256, so it'll loop 2440 times to make 5 sec
@@ -29,7 +37,7 @@ void timerButton() {
         //Serial.println(F("Sortie"));
         compteur = 0;
         TIMSK2 &= ~(1 << OCIE2A); // turn off the timer interrupt
-    }
+    }*/
 }
 
 ISR(TIMER2_OVF_vect) {

@@ -1,6 +1,4 @@
-
-
-#include <Arduino.h>
+#include "formater.hpp"
 
 void formater(int *date_capteur,float* coordonnees, float* valeur,String *tab_final){
     

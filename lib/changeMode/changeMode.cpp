@@ -33,14 +33,12 @@ void changeMode() { // Passe d'un mode à l'autre
         else if(digitalRead(BOUTON_ROUGE) == HIGH){ // Si bouton rouge, mode Maintenance
             modePrecedent = 0;
             modeActif = 3;
-            Serial.println(F("Mode Maintenance"));
         }
     }
     else if(modeActif == 2){ // Si en mode Eco
         if(digitalRead(BOUTON_ROUGE) == HIGH){ // Si bouton rouge, mode Maintenance
              modePrecedent = 2;
             modeActif = 3;
-            Serial.println(F("Mode Maintenance"));
         }
         else if(digitalRead(BOUTON_VERT) == HIGH){ // Si bouton vert, mode Standard
             modeActif = 0;
@@ -50,11 +48,9 @@ void changeMode() { // Passe d'un mode à l'autre
         if(digitalRead(BOUTON_ROUGE) == HIGH){ // Si bouton rouge, mode Standard
             if(modePrecedent == 0){
                 modeActif = 0;
-                Serial.println(F("Retour au mode Standard"));
             }
             else{
                 modeActif = 2;
-                Serial.println(F("Retour au mode Économique"));
             }
         }
     }

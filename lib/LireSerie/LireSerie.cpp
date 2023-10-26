@@ -42,7 +42,7 @@ void lireSerie() {
   char delimiter = '=';
 
   
-  if (inputString == "RESET") {
+  if (inputString == F("RESET")) {
     changerConfig("RESET", 0);
     Serial.println(F("Les valeurs sont remises par defaut"));
     Serial.println(F("---------"));
@@ -82,12 +82,12 @@ char *inputStr = (char *)inputString.c_str();
   }
 
   String func = changerConfig(value1, intValue2);
-  if (func == "ERROR") {
+  if (func == F("ERROR")) {
     Serial.println(F("Erreur: variable inconnue"));
     Serial.println(F("---------"));
     return;
   }
-  if (func == "OUT OF RANGE") {
+  if (func == F("OUT OF RANGE")) {
     Serial.println(F("Erreur: Out of range"));
     Serial.println(F("---------"));
     return;

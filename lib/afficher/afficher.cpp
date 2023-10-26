@@ -56,12 +56,12 @@ void afficher(capteur *tabCapteur){
   Serial.println("Luminosite: "+(String)lumi +" lux");
   Serial.println("---");
 
-  for(int i = 0; i <6;i++){
+  /*for(int i = 0; i <6;i++){
     if (tabCapteur[i].defectueux == true){
       String nomCapteur;
       switch (i) {
         case 0:
-          nomCapteur = "de Pression";
+          nomCapteur = "Pression";
           break;
         case 1:
           nomCapteur = "RTC";
@@ -70,21 +70,21 @@ void afficher(capteur *tabCapteur){
           nomCapteur = "GPS";
           break;
         case 3:
-          nomCapteur = "d'Humidite";
+          nomCapteur = "Humidite";
           break;
         case 4:
-          nomCapteur = "de Luminosite";
+          nomCapteur = "Luminosite";
           break;
         case 5:
-          nomCapteur = "de Temperature";
+          nomCapteur = "Temperature";
           break;
       }
-      Serial.println("Capteur "+nomCapteur+" hors ligne");
+      Serial.println("Cptr "+nomCapteur+" HS");
     }
 
 
-  }
-  Serial.println("---");
+  }*/
+  //Serial.println("---");
 }
 
 

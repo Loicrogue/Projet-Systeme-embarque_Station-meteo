@@ -7,6 +7,7 @@
 #include "acquisition.hpp"
 #include "changerConfig.hpp"
 #include "afficher.hpp"
+//#include "enregistrer.hpp"
 
 #define  BOUTON_ROUGE  2
 #define  BOUTON_VERT  3
@@ -81,14 +82,12 @@ void loop(){
 			analogWrite(LED_ROUGE, 255);
 			analogWrite(LED_VERT, 25); // Orange
 			analogWrite(LED_BLEU, 0);
-
 			// Arrêter l'enregistrement sur la carte SD
 		}
 		static unsigned long intervalle = millis();
 
 		if(modeActif != 1 && millis() >= intervalle){
-			
-			int derniereMesure = (lecture());
+			lecture();
 			//Serial.print('\n');
 			for (int i = 0; i < 10; i++) {
 				if (i == 1 || i == 2) {continue;}
@@ -102,17 +101,12 @@ void loop(){
 
 				
 			}
-			//Serial.println("----------");
+
+			//enregistrer(tabCapteur);
 
 			if(modeActif == 3){
 				afficher(tabCapteur);
-				/*Serial.print('\n');
-				for (int i = 0; i < 10; i++) {
-					if (i == 1 || i == 2) {continue;}
-					Serial.println(*(float*)tabCapteur[i].tabDonnee[derniereMesure-1]);
-				}*/
 			}
-
 			intervalle = millis() + 1000.0 * LOG_INTERVALL;
 		}
 		static unsigned long deco = millis();
