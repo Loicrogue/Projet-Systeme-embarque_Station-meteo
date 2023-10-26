@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "timerLed.hpp"
+#include "variables.hpp"
 
 bool plusLong = false;
 
@@ -7,6 +8,8 @@ int couleur1[3];
 int couleur2[3];
 
 void timerLed(int codeErreur){
+    boucler = false;
+
     pinMode(11, OUTPUT); // Bleu
     pinMode(10, OUTPUT); // Rouge
     pinMode(9, OUTPUT); // Vert

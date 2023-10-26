@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Wire.h>
 #include "changeMode.hpp"
 #include "timerBouton.hpp"
 #include "lireSerie.hpp"
@@ -19,45 +20,55 @@ void setup(){
 	pinMode(LED_BLEU, OUTPUT);
 
     Serial.begin(9600);
+	Wire.begin();
 
     changeMode();
     Serial.println(modeActif);
     delay(500);
     attachInterrupt(digitalPinToInterrupt(BOUTON_ROUGE), timerButton, CHANGE);
     attachInterrupt(digitalPinToInterrupt(BOUTON_VERT), timerButton, CHANGE);
+
+	tabCapteur[0].port = 0x76; // Pression I2C
+	tabCapteur[1].port= 0x68; // RTC I2C
+	//tabCapteur[2].port= ;
+	//tabCapteur[3].port= ;
+	//tabCapteur[4].port= ;
+	
 }
 
 void loop(){
-	//etatCapteur(tabCapteur[0]);
-    if(modeActif  ==  0 ){ // Standard
-		analogWrite(LED_ROUGE, 0);
-		analogWrite(LED_VERT, 255); // Vert
-		analogWrite(LED_BLEU, 0);
+	etatCapteur(tabCapteur);
+	if(boucler){
+		if(modeActif  ==  0 ){ // Standard
+			analogWrite(LED_ROUGE, 0);
+			analogWrite(LED_VERT, 255); // Vert
+			analogWrite(LED_BLEU, 0);
 
-		// Tout les capteurs actifs
-	}
-	else  if(modeActif  ==  1){ // Config
-		analogWrite(LED_ROUGE, 255);
-		analogWrite(LED_VERT, 50); // Jaune
-		analogWrite(LED_BLEU, 0);
+			// Tout les capteurs actifs
+		}
+		else  if(modeActif  ==  1){ // Config
+			analogWrite(LED_ROUGE, 255);
+			analogWrite(LED_VERT, 50); // Jaune
+			analogWrite(LED_BLEU, 0);
 
-		// Tout les capteurs désactivés
-		lireSerie();
-	}
-	else  if(modeActif  ==  2){ // Eco
-		analogWrite(LED_ROUGE, 0);
-		analogWrite(LED_VERT, 0); // Bleu
-		analogWrite(LED_BLEU, 255);
+			// Tout les capteurs désactivés
+			lireSerie();
+		}
+		else  if(modeActif  ==  2){ // Eco
+			analogWrite(LED_ROUGE, 0);
+			analogWrite(LED_VERT, 0); // Bleu
+			analogWrite(LED_BLEU, 255);
 
-		// Désactiver certains capteurs
-	}
+			// Désactiver certains capteurs
+		}
 
-	else  if(modeActif  ==  3){ // Maintenance
-		analogWrite(LED_ROUGE, 255);
-		analogWrite(LED_VERT, 25); // Orange
-		analogWrite(LED_BLEU, 0);
+		else  if(modeActif  ==  3){ // Maintenance
+			analogWrite(LED_ROUGE, 255);
+			analogWrite(LED_VERT, 25); // Orange
+			analogWrite(LED_BLEU, 0);
 
-		// Arrêter l'enregistrement sur la carte SD
-		// Montrer les données des capteurs sur le port série
+			// Arrêter l'enregistrement sur la carte SD
+			// Montrer les données des capteurs sur le port série
+		}
 	}
 }

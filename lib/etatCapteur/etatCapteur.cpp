@@ -6,13 +6,13 @@
 
 void etatCapteur(capteur *Tab_capteur)
 {
-    int taille = sizeof(Tab_capteur);
+    //int taille = 10;
 
     //2 premiers en port I2C
 
-    byte error, address;
+    /*byte error, address;
     int nDevices;
-    //int Devices = 0;
+    int Devices = 0;
     for(address = 8; address < 127; address++ ){
         Wire.beginTransmission(address);
         error = Wire.endTransmission();
@@ -37,9 +37,9 @@ void etatCapteur(capteur *Tab_capteur)
         Serial.println("No I2C devices found\n");
     else
         Serial.println("done\n");
-    //fin
+    //fin*/
 
-    for (int i = 2; i < taille; i++) //Capteurs généralistes
+    for (int i = 0; i < 2; i++) //Capteurs généralistes
     {
         int test = 0;
         for (int j = 0; j < 2; j++)
@@ -53,14 +53,14 @@ void etatCapteur(capteur *Tab_capteur)
         }
         if (test == 2)
         {
-            Tab_capteur[i].defectueux = 1;
+            Tab_capteur[i].defectueux = true;
             if (i == 0)
             {
-                timerLed(1);
+                timerLed(3); // Pression
             }
             else
             {
-                timerLed(2);
+                timerLed(1); // RTC
             }
         }
     }

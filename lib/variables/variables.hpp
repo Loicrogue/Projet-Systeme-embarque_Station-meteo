@@ -11,7 +11,7 @@ typedef struct capteur
 } capteur;
 
 // use of pointers to make calloc
-extern capteur* tabCapteur[10];
+extern capteur tabCapteur[10];
 
 // All variables for configuration
 extern int LOG_INTERVALL, TIMEOUT,
@@ -19,3 +19,4 @@ TEMP_AIR, MIN_TEMP_AIR, MAX_TEMP_AIR,
 HYGR,     HYGR_MINT,    HYGR_MAXT,
 PRESSURE, PRESSURE_MIN, PRESSURE_MAX,
 FILE_MAX_SIZE;
+extern bool boucler;

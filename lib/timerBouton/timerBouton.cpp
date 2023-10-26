@@ -18,7 +18,7 @@ void timerButton() {
         TIMSK2 |= B00000001; // clock is limited to 256, so it'll loop 2440 times to make 5 sec
     }
     else if(digitalRead(GREENBUTTON)){
-        Serial.println(F("Entrée"));
+        //Serial.println(F("Entrée"));
         boutonAppuye = 1;
         TIMSK2 |= B00000001; // clock is limited to 256, so it'll loop 2440 times to make 5 sec
     }
@@ -27,14 +27,15 @@ void timerButton() {
         TIMSK2 &= ~(1 << OCIE2A); // turn off the timer interrupt
     }
     else if(digitalRead(GREENBUTTON) == LOW && boutonAppuye == 1){
-        Serial.println(F("Sortie"));
+        //Serial.println(F("Sortie"));
         compteur = 0;
         TIMSK2 &= ~(1 << OCIE2A); // turn off the timer interrupt
     }
 }
 
 ISR(TIMER2_OVF_vect) {
-    if (compteur++ < 2440 ) {return;} // 2440 = 5s
+    //Serial.println(compteur); Décommenter pour tester les interrupts
+    if (compteur++ < 2440 ) {return;} // 2440 = 5s  
     compteur = 0;
     changeMode();
 }
