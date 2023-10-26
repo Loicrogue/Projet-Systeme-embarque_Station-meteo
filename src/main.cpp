@@ -6,6 +6,7 @@
 #include "etatCapteur.hpp"
 #include "acquisition.hpp"
 #include "changerConfig.hpp"
+#include "afficher.hpp"
 
 #define  BOUTON_ROUGE  2
 #define  BOUTON_VERT  3
@@ -44,7 +45,7 @@ void setup(){
 	for(int i = 0; i < 10; i++){
 		tabCapteur[i].actif = true;
 	}
-	tabCapteur[1].actif = false;
+	//tabCapteur[1].actif = false;
 	tabCapteur[2].actif = false;
 
 	
@@ -91,22 +92,25 @@ void loop(){
 			//Serial.print('\n');
 			for (int i = 0; i < 10; i++) {
 				if (i == 1 || i == 2) {continue;}
-				double somme;
+				double somme = 0;
 				for (int j = 0; j < 7; j++){
 				 	somme = somme + *(float*)tabCapteur[i].tabDonnee[j];
 					//Serial.println(*(float*)tabCapteur[i].tabDonnee[j]);
 				}
 				tabCapteur[i].moyenneInstantanee = (float)somme/7;
+				//Serial.println(tabCapteur[i].moyenneInstantanee);
 
 				
 			}
+			//Serial.println("----------");
 
 			if(modeActif == 3){
-				Serial.print('\n');
+				afficher(tabCapteur);
+				/*Serial.print('\n');
 				for (int i = 0; i < 10; i++) {
 					if (i == 1 || i == 2) {continue;}
 					Serial.println(*(float*)tabCapteur[i].tabDonnee[derniereMesure-1]);
-			}
+				}*/
 			}
 
 			intervalle = millis() + 1000.0 * LOG_INTERVALL;

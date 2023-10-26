@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <RTClib.h>
-#include <variables.hpp>
 #include <SPI.h>
 #include "afficher.hpp"
 
@@ -47,7 +46,7 @@ void afficher(capteur *tabCapteur){
   Serial.print(minute);
   Serial.print(':');
   Serial.print(second);
-  Serial.println("\n");
+  Serial.println('\n');
 
   Serial.println("latitude: "+ (String)lat + "N");
   Serial.println("longitude: "+ (String)longi + "E");
