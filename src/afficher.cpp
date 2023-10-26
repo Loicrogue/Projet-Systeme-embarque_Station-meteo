@@ -7,13 +7,11 @@
 
 
 
-void afficher(capteur *tab_Capteur){
-
-  RTC_DS1307 rtc;
+void afficher(capteur *tabCapteur){
   DateTime date_time;
 
 
-  float pression;
+  float press;
   float lat;
   float longi;
   float temp;
@@ -21,13 +19,13 @@ void afficher(capteur *tab_Capteur){
   float lumi;
 
 
-  press=tab_Capteur[0].moyenneInstantanee;
-  hum=tab_Capteur[3].moyenneInstantanee;
-  temp=tab_Capteur[5].moyenneInstantanee;
-  lat=tab_Capteur[2][0].moyenneInstantanee;
-  longi=tab_Capteur[2][1].moyenneInstantanee;
-  lumi=tab_Capteur[4].moyenneInstantanee;
-  date_time=tab_Capteur[1].tabDonnee[0];
+  press=tabCapteur[0].moyenneInstantanee;
+  hum=tabCapteur[3].moyenneInstantanee;
+  temp=tabCapteur[5].moyenneInstantanee;
+  lat=((float*)tabCapteur[2].tabDonnee[0])[0];
+  longi=((float*)tabCapteur[2].tabDonnee[0])[1];
+  lumi=tabCapteur[4].moyenneInstantanee;
+  date_time=*(DateTime*)tabCapteur[1].tabDonnee[0];
 
 
   int year = date_time.year();
@@ -51,24 +49,43 @@ void afficher(capteur *tab_Capteur){
   Serial.print(second);
   Serial.println("\n");
 
-  Serial.println("latitude: "+ (String)lat);
-  Serial.println("longitude: "+ (String)longi);
+  Serial.println("latitude: "+ (String)lat + "N");
+  Serial.println("longitude: "+ (String)longi + "E");
+  Serial.println("Pression: "+ (String)press + "hPA");
   Serial.println("Temperature: "+(String)temp +"°C");
   Serial.println("Humidite: "+(String)hum +"%");
   Serial.println("Luminosite: "+(String)lumi +" lux");
   Serial.println("---");
 
   for(int i = 0; i <6;i++){
-    if (((tab_Capteur[i]).defectueux) == true){
-      Serial.println("Capteur "+tab_Capteur[i]+" hors ligne")
+    if (tabCapteur[i].defectueux == true){
+      String nomCapteur;
+      switch (i) {
+        case 0:
+          nomCapteur = "de Pression";
+          break;
+        case 1:
+          nomCapteur = "RTC";
+          break;
+        case 2:
+          nomCapteur = "GPS";
+          break;
+        case 3:
+          nomCapteur = "d'Humidite";
+          break;
+        case 4:
+          nomCapteur = "de Luminosite";
+          break;
+        case 5:
+          nomCapteur = "de Temperature";
+          break;
+      }
+      Serial.println("Capteur "+nomCapteur+" hors ligne");
     }
 
 
   }
-  Serial.println("---")
-
-
-  delay(1000); 
+  Serial.println("---");
 }
 
 
