@@ -8,7 +8,7 @@ typedef struct capteur
     bool defectueux;
     bool actif;
     byte port;
-} capteur;
+}capteur;
 
 // use of pointers to make calloc
 extern capteur tabCapteur[10];

@@ -30,7 +30,7 @@ DHT dht11(5, DHT11); // Humidity & temperature
 unsigned long watchdog;
 
 int readGPS() {
-    while (tabCapteur[2]->actif && !GPS.available() && watchdog > millis()) {yield();} // wait for char to get
+    while (tabCapteur[2].actif && !GPS.available() && watchdog > millis()) {yield();} // wait for char to get
     return GPS.read();
 }
 
@@ -39,29 +39,28 @@ int lecture(){
 
     // I2Cs sensors
     // RTC
-    free(tabCapteur[1]->tabDonnee[lastmesure]);
-    tabCapteur[1]->tabDonnee[lastmesure] = calloc(1, sizeof(DateTime));
+    free(tabCapteur[1].tabDonnee[lastmesure]);
+    tabCapteur[1].tabDonnee[lastmesure] = calloc(1, sizeof(DateTime));
 
-    if (tabCapteur[1]->actif && !tabCapteur[1]->defectueux) {
-        Wire.begin();
-        RTC.begin();
+    if (tabCapteur[1].actif && !tabCapteur[1].defectueux) {
+        
         if (RTC.now().year() == 0) {
             //timerLED(4);
         } else {
-            *(DateTime*)tabCapteur[1]->tabDonnee[lastmesure] = RTC.now();
+            *(DateTime*)tabCapteur[1].tabDonnee[lastmesure] = RTC.now();
         }
     }
 
     // Pressure
-    free(tabCapteur[0]->tabDonnee[lastmesure]);
-    tabCapteur[0]->tabDonnee[lastmesure] = calloc(1, sizeof(float));
+    free(tabCapteur[0].tabDonnee[lastmesure]);
+    tabCapteur[0].tabDonnee[lastmesure] = calloc(1, sizeof(float));
 
-    if (tabCapteur[0]->actif && !tabCapteur[0]->defectueux) {
-        bmp.begin(tabCapteur[0]->port);
+    if (tabCapteur[0].actif && !tabCapteur[0].defectueux) {
+        
         if (PRESSURE_MIN > bmp.readPressure()/100 || bmp.readPressure()/100 > PRESSURE_MAX) {
             //timerLED(4);
         } else {
-            *(float*)tabCapteur[0]->tabDonnee[lastmesure] = bmp.readPressure()/100; 
+            *(float*)tabCapteur[0].tabDonnee[lastmesure] = bmp.readPressure()/100; 
         }
     }
 
@@ -69,9 +68,9 @@ int lecture(){
 
     // Serial sensors
     // GPS
-    free(tabCapteur[2]->tabDonnee[lastmesure]);
-    tabCapteur[2]->tabDonnee[lastmesure] = calloc(2, sizeof(float));
-    float* coordonnee = (float*)tabCapteur[2]->tabDonnee[lastmesure];
+    free(tabCapteur[2].tabDonnee[lastmesure]);
+    tabCapteur[2].tabDonnee[lastmesure] = calloc(2, sizeof(float));
+    float* coordonnee = (float*)tabCapteur[2].tabDonnee[lastmesure];
 
     watchdog = millis() + 10000;
     byte buffer = 0;
@@ -81,7 +80,7 @@ int lecture(){
     byte commaCounter = 0;
     char caractere;
     // on attend essaie pendant 10 secondes de récupérer la variable de la position
-    while (tabCapteur[2]->actif && watchdog > millis()) {
+    while (tabCapteur[2].actif && watchdog > millis()) {
         // attente du début de variable $
         while (GPS.read() != 36 && watchdog > millis()) {yield();} // (char)36 <=> $
         for (int i = 0; i < 5; i++) {
@@ -96,14 +95,14 @@ int lecture(){
     // Une fois la variable trouvée, on vérfie on décale sur la latitude
     caractere = readGPS();
     
-    while (tabCapteur[2]->actif && commaCounter < 3 && watchdog > millis()) {
+    while (tabCapteur[2].actif && commaCounter < 3 && watchdog > millis()) {
         if (caractere == ',') {commaCounter++;}
         caractere = readGPS();
     }
     
     // On vérfie que la latitude existe
     latitude[buffer] = caractere;
-    if (tabCapteur[2]->actif && latitude[0] != ',') {
+    if (tabCapteur[2].actif && latitude[0] != ',') {
         while (latitude[buffer++] != ',' && watchdog > millis()) {
             latitude[buffer] = readGPS();
         }
@@ -137,26 +136,26 @@ int lecture(){
     // ---
 
     // Humidity
-    free(tabCapteur[3]->tabDonnee[lastmesure]);
-    tabCapteur[3]->tabDonnee[lastmesure] = calloc(1, sizeof(float));
+    free(tabCapteur[3].tabDonnee[lastmesure]);
+    tabCapteur[3].tabDonnee[lastmesure] = calloc(1, sizeof(float));
 
-    if (tabCapteur[3]->actif && !tabCapteur[3]->defectueux) {
+    if (tabCapteur[3].actif && !tabCapteur[3].defectueux) {
         dht11.begin();
         if (HYGR_MINT > dht11.readHumidity()/100 || dht11.readHumidity()/100 > HYGR_MAXT) {
             //timerLED(4);
         } else {
-            *(float*)tabCapteur[3]->tabDonnee[lastmesure] = dht11.readHumidity();
+            *(float*)tabCapteur[3].tabDonnee[lastmesure] = dht11.readHumidity();
         }
     }
 
     // temperature
-    free(tabCapteur[5]->tabDonnee[lastmesure]);
+    free(tabCapteur[5].tabDonnee[lastmesure]);
     float* temperature = (float*)calloc(1, sizeof(float));
-    tabCapteur[5]->tabDonnee[lastmesure] = temperature;
+    tabCapteur[5].tabDonnee[lastmesure] = temperature;
 
     // There are 2 sensors to get temperature, so we make the average from both
-    const bool capteur1 = tabCapteur[3]->actif && !tabCapteur[3]->defectueux && tabCapteur[5]->actif;
-    const bool capteur2 = tabCapteur[1]->actif && !tabCapteur[1]->defectueux && tabCapteur[5]->actif;
+    const bool capteur1 = tabCapteur[3].actif && !tabCapteur[3].defectueux && tabCapteur[5].actif;
+    const bool capteur2 = tabCapteur[1].actif && !tabCapteur[1].defectueux && tabCapteur[5].actif;
 
     if (capteur1 && capteur2) {
         *temperature = (bmp.readTemperature() + dht11.readTemperature()) / 2;
@@ -171,15 +170,15 @@ int lecture(){
     }
 
     // Photo-res
-    free(tabCapteur[4]->tabDonnee[lastmesure]);
-    tabCapteur[4]->tabDonnee[lastmesure] = calloc(1, sizeof(float));
-    float* lux = (float*)tabCapteur[4]->tabDonnee[lastmesure];
+    free(tabCapteur[4].tabDonnee[lastmesure]);
+    tabCapteur[4].tabDonnee[lastmesure] = calloc(1, sizeof(float));
+    float* lux = (float*)tabCapteur[4].tabDonnee[lastmesure];
     
 
-    if (tabCapteur[4]->actif && !tabCapteur[4]->defectueux) {
+    if (tabCapteur[4].actif && !tabCapteur[4].defectueux) {
         float U = 5;
         float Um;
-        Um = 5.0 - map(analogRead(tabCapteur[4]->port), 0, 1023, 0, 5);
+        Um = 5.0 - map(analogRead(tabCapteur[4].port), 0, 1023, 0, 5);
         *lux = pow(10.0, -1.2059*log10(U * 103.0/ Um - 103.0)+5.8904) / 10;
     }
 

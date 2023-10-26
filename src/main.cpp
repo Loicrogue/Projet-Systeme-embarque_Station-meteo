@@ -4,6 +4,7 @@
 #include "timerBouton.hpp"
 #include "lireSerie.hpp"
 #include "etatCapteur.hpp"
+#include "acquisition.hpp"
 
 #define  BOUTON_ROUGE  2
 #define  BOUTON_VERT  3
@@ -19,8 +20,17 @@ void setup(){
 	pinMode(LED_ROUGE, OUTPUT);
 	pinMode(LED_BLEU, OUTPUT);
 
+	tabCapteur[0].port = 0x76; // Pression I2C
+	tabCapteur[1].port= 0x68; // RTC I2C
+	//tabCapteur[2].port= ;
+	tabCapteur[3].port= 5; // DHT
+	tabCapteur[4].port= A1 ; // Luxmètre
+
     Serial.begin(9600);
 	Wire.begin();
+    RTC.begin();
+	bmp.begin(tabCapteur[0].port);
+	dht11.begin();
 
     changeMode();
     Serial.println(modeActif);
@@ -28,11 +38,7 @@ void setup(){
     attachInterrupt(digitalPinToInterrupt(BOUTON_ROUGE), timerButton, CHANGE);
     attachInterrupt(digitalPinToInterrupt(BOUTON_VERT), timerButton, CHANGE);
 
-	tabCapteur[0].port = 0x76; // Pression I2C
-	tabCapteur[1].port= 0x68; // RTC I2C
-	//tabCapteur[2].port= ;
-	//tabCapteur[3].port= ;
-	//tabCapteur[4].port= ;
+	
 	
 }
 
