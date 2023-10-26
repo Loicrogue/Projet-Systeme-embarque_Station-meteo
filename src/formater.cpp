@@ -1,12 +1,18 @@
 
-/*
+
 #include <Arduino.h>
 
-char formater(void* Capteur->tab_donnee[7]){
-    volatile char txt = "";
-    //parcours de 0 a 6 car il y a 7 valeurs dans tab donnees 
-    for(int i = 0 ; i < 7 ; i++ ){
-        txt = txt +Capteur.tab_donnee[i];
+void formater(int *date_capteur,float* coordonnees, float* valeur,String *tab_final){
+    
+    for(int i = 0 ; i < 9 ; i++ ){
+        if(i<6){
+            tab_final[i] = (String) date_capteur[i];
+        }
+        else if(i <8){
+            tab_final[i] = (String) coordonnees[i];
+        }
+        else{
+            tab_final[i] = (String) valeur[i];
+        }
     }
-    return txt;
-}*/
+}

@@ -1,66 +1,66 @@
 
 #include <SdFat.h>
 #include <Arduino.h>
+#include <RTClib.h>
 
-
-typedef struct capteur
-{
-    float* tab_donnee[7];
-    float moyenne_instantanee;
-    int Nb_erreur;
-    bool defectueux;
-    bool actif;
-    byte port;
-} capteur;
-
-capteur *Tab_capteur[10];
-
-
-void setup()
-{
-  Serial.begin(9600);
-  for (int i = 0; i < 10; i++)
-  {
-      Tab_capteur[i] = (capteur *)calloc(1, sizeof(capteur));
-  }
-}
-
-
-String formater(float tab[7]){
-    String txt = (String)tab[0];
-    for (int i =1;i<7; i++){
-      txt =txt +";"+tab[i] ; 
-    }
-    return txt;
-}
-SdFat sd;
-
-void loop() {
-    float tab[7]={1.21,2.1,3.1,4.21,5.21,6.1,7.21};
-  Serial.println(formater(tab));
-    //permet de vérifier si la carte a bien été reconnue
-    File data;
-  if (!sd.begin(10)) {
+void enregistrer(capteur *tabCapteur){
+  DateTime date_time;
+  float press;
+  float lat;
+  float longi;
+  float temp;
+  float hum;
+  float lumi;
+  press=tabCapteur[0].moyenneInstantanee;
+  hum=tabCapteur[3].moyenneInstantanee;
+  temp=tabCapteur[5].moyenneInstantanee;
+  lat=((float*)tabCapteur[2].tabDonnee[0])[0];
+  longi=((float*)tabCapteur[2].tabDonnee[0])[1];
+  lumi=tabCapteur[4].moyenneInstantanee;
+  date_time=*(DateTime*)tabCapteur[1].tabDonnee[0];
+  int year = date_time.year();
+  int month = date_time.month();
+  int day = date_time.day();
+  int hour = date_time.hour();
+  int minute = date_time.minute();
+  int second = date_time.second();
+  SdFat sd; 
+  if (!sd.begin(4)) {
     Serial.println("La carte SD n'a pas été reconnue.");
-  } else {
-      Serial.println("MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM");
-      if(sd.open("a.txt", FILE_WRITE)){//si nous arrivons a vourir 
-        data =sd.open("a.txt",FILE_WRITE);
-        data.println(formater(tab));
-        //Serial.println(sd.mkdir("dossier_test"));
-        //Serial.println("dossier creee");
+  } 
+  else {
+    Serial.println("Carte SD reconnue");
+    if(!sd.exists("Temperature_air")){
+      sd.mkdir("Temperature_air");
     }
+    if(!sd.exists("Humidite")){
+      sd.mkdir("humidite");
+    }
+    if(!sd.exists("Pression")){
+      sd.mkdir("Pression");
+    }
+    if(!sd.exists("Luminosite")){
+      sd.mkdir("Luminosite");
+    }
+    int date_capteur[6]={year,month,day,hour,minute,second};
+    float coordonnees[2]={lat,longi};
+    String tab_ecrire[9];
+    File data_TA,data_H,data_P,data_TE,data_CM,data_PF,data_FV; 
+    data_TA.open("Temperature_air/mesures_temperatures.txt",FILE_WRITE);
+    formater(date_capteur,coordonnees,temp,tab_ecrire)
+    data_TA.println(tab_ecrire);
+    data_TA.close();
+    data_H.open("Humidite/mesures_humidite.txt",FILE_WRITE);
+    formater(date_capteur,coordonnees,hum,tab_ecrire)
+    data_H.println(tab_ecrire);
+    data_H.close();
+    data_P.open("Pression/mesures_pression.txt",FILE_WRITE);
+    formater(date_capteur,coordonnees,press,tab_ecrire)
+    data_P.println(tab_ecrire);
+    data_P.close();
+    data_TE.open("Luminosite/mesures_luminosite.txt",FILE_WRITE);
+    formater(date_capteur,coordonnees,lumi,tab_ecrire)
+    data_TE.println(tab_ecrire);
+    data_TE.close();
   }
-  data.close();
-  delay(20);
 }
-
-
-
-
-
-
-
-
-
-
