@@ -1,3 +1,6 @@
+#ifndef VARIABLES_H_
+#define VARIABLES_H_
+
 #include <Arduino.h>
 
 typedef struct capteur
@@ -20,3 +23,5 @@ HYGR,     HYGR_MINT,    HYGR_MAXT,
 PRESSURE, PRESSURE_MIN, PRESSURE_MAX,
 FILE_MAX_SIZE;
 extern bool boucler;
+
+#endif

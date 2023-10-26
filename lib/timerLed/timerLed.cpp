@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include "timerLed.hpp"
-#include "variables.hpp"
 
 bool plusLong = false;
 

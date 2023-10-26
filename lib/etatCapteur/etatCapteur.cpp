@@ -1,7 +1,6 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include "etatCapteur.hpp"
-#include "timerLed.hpp"
 
 
 void etatCapteur(capteur *Tab_capteur)

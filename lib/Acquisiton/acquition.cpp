@@ -29,6 +29,7 @@ DHT dht11(5, DHT11); // Humidity & temperature
 
 unsigned long watchdog;
 
+
 int readGPS() {
     while (tabCapteur[2].actif && !GPS.available() && watchdog > millis()) {yield();} // wait for char to get
     return GPS.read();
@@ -45,7 +46,7 @@ int lecture(){
     if (tabCapteur[1].actif && !tabCapteur[1].defectueux) {
         
         if (RTC.now().year() == 0) {
-            //timerLED(4);
+            timerLed(4);
         } else {
             *(DateTime*)tabCapteur[1].tabDonnee[lastmesure] = RTC.now();
         }
@@ -58,7 +59,7 @@ int lecture(){
     if (tabCapteur[0].actif && !tabCapteur[0].defectueux) {
         
         if (PRESSURE_MIN > bmp.readPressure()/100 || bmp.readPressure()/100 > PRESSURE_MAX) {
-            //timerLED(4);
+            timerLed(4);
         } else {
             *(float*)tabCapteur[0].tabDonnee[lastmesure] = bmp.readPressure()/100; 
         }
@@ -108,7 +109,7 @@ int lecture(){
         }
         latitude[buffer-1] = '\0';
         if (atof(latitude) == 0) {
-            //timerLED(4);
+            timerLed(4);
         } else {
             coordonnee[0] = atof(latitude);
         }
@@ -128,7 +129,7 @@ int lecture(){
         }
         longitude[buffer-1] = '\0';
         if (atof(longitude) == 0) {
-            //timerLED(4);
+            timerLed(4);
         } else {
             coordonnee[1] = atof(longitude);
         }
@@ -142,9 +143,11 @@ int lecture(){
     if (tabCapteur[3].actif && !tabCapteur[3].defectueux) {
         dht11.begin();
         if (HYGR_MINT > dht11.readHumidity()/100 || dht11.readHumidity()/100 > HYGR_MAXT) {
-            //timerLED(4);
+            timerLed(4);
         } else {
             *(float*)tabCapteur[3].tabDonnee[lastmesure] = dht11.readHumidity();
+            //Serial.print('\n');
+            //Serial.println(*(float*)tabCapteur[3].tabDonnee[lastmesure]);
         }
     }
 
@@ -166,7 +169,7 @@ int lecture(){
     }
     if (MIN_TEMP_AIR > *temperature || *temperature > MAX_TEMP_AIR) {
         *temperature = 0.0;
-        //timerLED(4);
+        timerLed(4);
     }
 
     // Photo-res
@@ -179,7 +182,7 @@ int lecture(){
         float U = 5;
         float Um;
         Um = 5.0 - map(analogRead(tabCapteur[4].port), 0, 1023, 0, 5);
-        *lux = pow(10.0, -1.2059*log10(U * 103.0/ Um - 103.0)+5.8904) / 10;
+        *lux = (float)pow(10.0, -1.2059*log10(U * 103.0/ Um - 103.0)+5.8904) / 10;
     }
 
     if (lastmesure++ > 5) {
