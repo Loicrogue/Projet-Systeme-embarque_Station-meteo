@@ -45,21 +45,21 @@ void enregistrer(capteur *tabCapteur){
     int date_capteur[6]={year,month,day,hour,minute,second};
     float coordonnees[2]={lat,longi};
     String tab_ecrire[9];
-    File data_TA,data_H,data_P,data_TE,data_CM,data_PF,data_FV; 
-    data_TA.open("Temperature_air/mesures_temperatures.txt",FILE_WRITE);
-    formater(date_capteur,coordonnees,temp,tab_ecrire)
+    File data_TA,data_H,data_P,data_TE; 
+    data_TA.open("Temperature_air/mesures_temperatures.LOG",FILE_WRITE);
+    formater(*date_capteur,*coordonnees,*temp,*tab_ecrire);
     data_TA.println(tab_ecrire);
     data_TA.close();
-    data_H.open("Humidite/mesures_humidite.txt",FILE_WRITE);
-    formater(date_capteur,coordonnees,hum,tab_ecrire)
+    data_H.open("Humidite/mesures_humidite.LOG",FILE_WRITE);
+    formater(date_capteur,coordonnees,hum,tab_ecrire);
     data_H.println(tab_ecrire);
     data_H.close();
-    data_P.open("Pression/mesures_pression.txt",FILE_WRITE);
-    formater(date_capteur,coordonnees,press,tab_ecrire)
+    data_P.open("Pression/mesures_pression.LOG",FILE_WRITE);
+    formater(date_capteur,coordonnees,press,tab_ecrire);
     data_P.println(tab_ecrire);
     data_P.close();
-    data_TE.open("Luminosite/mesures_luminosite.txt",FILE_WRITE);
-    formater(date_capteur,coordonnees,lumi,tab_ecrire)
+    data_TE.open("Luminosite/mesures_luminosite.LOG",FILE_WRITE);
+    formater(date_capteur,coordonnees,lumi,tab_ecrire);
     data_TE.println(tab_ecrire);
     data_TE.close();
   }
