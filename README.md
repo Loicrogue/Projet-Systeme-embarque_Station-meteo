@@ -7,6 +7,8 @@ Projet bloc système embarqué A2 2023
 
 ## etatCapteur
 
+## etatCapteur
+
 ### Description
 Permet de vérifier que les capteurs communiquent bien avec l'Arduino. Pour cela, nous nous servons de l'instruction Wire qui va permettre de tester la connexion.
 
@@ -18,9 +20,17 @@ L'autre instruction Wire.getWireTimeoutFlag() vérifie si un délai d’attente 
 
 Si le nombre de test de connexion perdues est égal à 2, alors le capteur est considéré comme défectueux.
 
-### Syntaxe
-  
-Projet bloc système embarqué A2 2023
+### Syntaxe 
+
+```etatCapteur(capteur *tab_capteur)```
+
+### Paramètres
+
+La fonction etatCapteur() a pour paramètre la structure tab_capteur qui contient l'ensemble des données et variables de chaque capteurs. 
+
+### Renvois 
+
+La fonction etatCapteur(capteur *tab_capteur) ne retourne rien (type ```void```) . 
 
 ## lecture
 
