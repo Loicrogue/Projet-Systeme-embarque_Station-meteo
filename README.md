@@ -5,7 +5,7 @@
 
 Projet bloc système embarqué A2 2023
 
-## void afficher()
+## afficher
 
 ### Description
 
